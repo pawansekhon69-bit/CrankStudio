@@ -1,5 +1,15 @@
 # Crank Studio
 
+## Day-to-Day 3D
+
+[Download the five original source kits and production tools](DayToDay3D.zip) · [Read the step-by-step guide](DayToDay3D.md)
+
+Follow a zip tie, lighter, fuel nozzle, air hammer or truck horn from the outside into the mechanism. Each project has ten review images, a timing sheet, Hindi text for Muse and subtitles. The kit includes a Blender preview script and a tool to synchronize exported voice clips. Recorded narration is separate. The lighter previews are drafts.
+
+![Ten frames from the NozzleFlow cutaway](NozzleFlow-Review.jpg)
+
+## Python animation generator
+
 Create silent vertical mechanical lessons for apprentices. Version 0.2 includes four mechanisms. English and Hindi captions are burned into the video.
 
 ![Animated preview of gears, a rack and a Scotch yoke](drives.gif)
