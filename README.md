@@ -1,12 +1,19 @@
 # Crank Studio
 
-Create silent vertical mechanical lessons for apprentices. Version 0.1 models one mechanism, a centered slider-crank. English and Hindi captions are burned into the video.
+Create silent vertical mechanical lessons for apprentices. Version 0.2 includes four mechanisms. English and Hindi captions are burned into the video.
 
-![Connecting rod cutaway](example.png)
+![Animated preview of gears, a rack and a Scotch yoke](drives.gif)
+
+| Scene | What to watch | Classroom question |
+| --- | --- | --- |
+| crank | Piston with a connecting rod | When does the piston stop briefly? |
+| gears | 24 and 48 tooth spur gears | How far does the large gear turn per input revolution? |
+| rack | A reversing pinion and sliding rack | How does the travel depend on pitch radius? |
+| yoke | A rotating pin in a horizontal slot | Why does the slider stop at the top and bottom? |
 
 ## Try it in a browser
 
-[Open the notebook in Colab](https://colab.research.google.com/github/pawansekhon69-bit/CrankStudio/blob/main/CrankStudio.ipynb) or upload CrankStudio.ipynb to [Colab](https://colab.research.google.com/) using File → Upload notebook. Run all cells in a fresh CPU runtime. The notebook includes the renderer. Change language or width and rerun the last two cells for another export.
+[Open the notebook in Colab](https://colab.research.google.com/github/pawansekhon69-bit/CrankStudio/blob/main/CrankStudio.ipynb) or upload CrankStudio.ipynb to [Colab](https://colab.research.google.com/) using File → Upload notebook. Run all cells in a fresh CPU runtime. The notebook includes the renderer. Change scene, language or width and rerun the last two cells for another export.
 
 ## Local rendering on Ubuntu
 
@@ -15,12 +22,19 @@ Use Python 3.11 or later in a virtual environment.
     sudo apt-get update
     sudo apt-get install ffmpeg fonts-dejavu-core fonts-noto-core
     python -m pip install -r requirements.txt
+    python crank.py --scene gears --turns 4 --output gears.mp4
+    python crank.py --scene rack --lang hi --output steering.mp4
+    python crank.py --scene yoke --output yoke.mp4
     python crank.py --lang hi --width 540 --output lesson-hi.mp4
     python crank.py --lang en --seconds 10 --turns 5 --output lesson-en.mp4
 
-Default output is crank.mp4 at 1080 × 1920, 30 fps. Existing output is overwritten. Width choices are 360, 540, 720 and 1080. Hindi needs a Pillow build with RAQM. Edit TEXT in crank.py to change captions. Keep each sentence short enough for a phone.
+Default output is crank.mp4 at 1080 × 1920, 30 fps. Existing output is overwritten. Width choices are 360, 540, 720 and 1080. Hindi needs a Pillow build with RAQM. Edit TEXT in crank.py or LESSONS in drives.py to change captions. Keep each sentence short enough for a phone.
 
 ## What moves
+
+For gears, the driven angle is −24/48 times the input angle. Use an even number of turns for a seamless gear cycle. For the rack, one radian of clockwise input moves the rack 45 mm left at the chosen pitch radius. The yoke displacement is 38 sin(θ) mm with downward positive. For rack and yoke, --turns counts complete oscillations. Gear teeth are simplified profiles. See the [KHK gear dimension reference](https://cdn.imagearchive.com/homemodelenginemachinist/data/attach/74/74343-Calculation-of-Gear-Dimensions-KHK-Gears.pdf).
+
+### Slider-crank
 
 With crank angle measured from vertical, crankpin coordinates are x = r sin θ and y = r cos θ. The wrist pin stays on the centerline at y + √(L² − x²). With r = 40 mm and L = 145 mm the stroke is 80 mm. See [slider-crank geometry](https://catalogimages.wiley.com/images/db/pdf/9781119454502.excerpt.pdf).
 

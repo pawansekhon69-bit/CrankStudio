@@ -1,5 +1,6 @@
 """Orthographic cutaway of a centered slider-crank. Coordinates in mm."""
 import argparse
+from drives import LESSONS, draw_drive
 import subprocess
 from functools import lru_cache
 from math import sin, cos, sqrt, tau, pi
@@ -120,7 +121,7 @@ def frame(t, lang='en', width=1080, turns=5):
     return im
 
 
-def render(output, lang='en', width=1080, seconds=10, turns=5):
+def render(output, lang='en', width=1080, seconds=10, turns=5, scene="crank"):
     if seconds < 1 or turns < 1 or turns > seconds*3:
         raise ValueError('Choose 1 to 3 turns per second or slower')
     cmd = ['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24',
@@ -129,13 +130,17 @@ def render(output, lang='en', width=1080, seconds=10, turns=5):
            '+faststart',output]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         for i in range(seconds*30):
-            proc.stdin.write(frame(i/(seconds*30),lang,width,turns).tobytes())
+            t = i/(seconds*30)
+            image = (frame(t,lang,width,turns) if scene == "crank" else
+                     draw_drive(scene,t,lang,width,turns,font))
+            proc.stdin.write(image.tobytes())
     if proc.returncode:
         raise RuntimeError('Encoding failed')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scene',choices=['crank', *LESSONS],default='crank')
     parser.add_argument('--lang',choices=TEXT,default='en')
     parser.add_argument('--output',default='crank.mp4')
     parser.add_argument('--width',type=int,choices=[360,540,720,1080],default=1080)

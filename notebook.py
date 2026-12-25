@@ -3,14 +3,16 @@ from pathlib import Path
 import json
 
 cells = [
-    '# Crank Studio\nRun all cells in a fresh Colab runtime. Select en or hi below. The second cell writes crank.py in the runtime.',
+    '# Crank Studio\nRun all cells in a fresh Colab runtime. Select en or hi below. Two cells write drives.py and crank.py in the runtime.',
     '!apt-get update -qq && apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core\n%pip install -q "Pillow>=10.2,<14"',
+    '%%writefile drives.py\n' + Path('drives.py').read_text(),
     '%%writefile crank.py\n' + Path('crank.py').read_text(),
-    '''language = "hi" #@param ["hi","en"]
+    '''scene = "gears" #@param ["crank","gears","rack","yoke"]
+language = "hi" #@param ["hi","en"]
 width = 540 #@param [360,540,720,1080] {type:"raw"}
 from subprocess import run
 from IPython.display import Video
-run(["python","crank.py","--lang",language,"--width",str(width)], check=True)
+run(["python","crank.py","--scene",scene,"--lang",language,"--width",str(width)], check=True)
 Video("crank.mp4",embed=True,width=300)''',
     'from google.colab import files\nfiles.download("crank.mp4")'
 ]
